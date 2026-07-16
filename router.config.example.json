@@ -1,0 +1,16 @@
+{
+  "scan_dirs": [
+    "~/.config/opencode/skills",
+    "./skills"
+  ],
+  "api": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com/chat/completions",
+    "models": ["deepseek-chat", "deepseek-v4-flash"],
+    "key_file": "~/.config/opencode/auth.json"
+  },
+  "clusters_file": "clusters.json",
+  "data_dir": ".",
+  "index_file": "index.json",
+  "usage_log": "usage.log"
+}

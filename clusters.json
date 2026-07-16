@@ -1,0 +1,10 @@
+{
+  "office": {
+    "members": ["pdf-tools", "translator"],
+    "rule": "文档处理→pdf-tools；翻译文档→translator"
+  },
+  "data": {
+    "members": ["data-viz", "web-scraper"],
+    "rule": "数据可视化→data-viz；数据采集→web-scraper"
+  }
+}

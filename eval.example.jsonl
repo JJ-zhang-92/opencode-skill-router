@@ -1,0 +1,10 @@
+{"query":"merge these pdf files into one","expected":"pdf-tools","also_ok":[]}
+{"query":"extract all tables from this website","expected":"web-scraper","also_ok":[]}
+{"query":"帮我翻译这份文档成英文","expected":"translator","also_ok":[]}
+{"query":"scrape product prices from this page","expected":"web-scraper","also_ok":[]}
+{"query":"draw a bar chart from this CSV data","expected":"data-viz","also_ok":[]}
+{"query":"split this PDF into individual pages","expected":"pdf-tools","also_ok":[]}
+{"query":"创建一份数据可视化仪表盘","expected":"data-viz","also_ok":[]}
+{"query":"scan this document and make it searchable","expected":"pdf-tools","also_ok":[]}
+{"query":"translate the attached contract into Chinese","expected":"translator","also_ok":[]}
+{"query":"crawl this site and return all internal links","expected":"web-scraper","also_ok":[]}

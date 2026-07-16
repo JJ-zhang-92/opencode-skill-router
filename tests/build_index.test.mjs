@@ -10,6 +10,7 @@ const mod = await import(pathToFileURL(path.join(__dirname, '..', 'build_index.m
 
 function createFixture() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-router-test-'));
+  mod.setConfig({ data_dir: tmp });
   const skillsDir = path.join(tmp, 'skills');
   fs.mkdirSync(path.join(skillsDir, '_archived'), { recursive: true });
   fs.mkdirSync(path.join(skillsDir, 'docx')); fs.writeFileSync(path.join(skillsDir, 'docx', 'SKILL.md'), '---\nname: docx\ndescription: Word skill\n---\n');

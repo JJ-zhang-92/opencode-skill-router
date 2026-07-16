@@ -1,67 +1,67 @@
 # OpenCode Integration Guide
 
-## Problem
+## The problem
 
-OpenCode loads all skills listed in `opencode.jsonc` into the system prompt on every turn. With 77 skills this consumes ~9.9k tokens per turn — roughly ¥0.015 per message (via API) or ~150 unnecessary tokens per skill.
+OpenCode injects every registered skill's name and description into the system prompt on every turn. With 77 skills installed, that came to ~9.9k tokens of fixed overhead per message — about 150 tokens per skill — paid whether or not any skill was used.
 
-## Solution: Hidden Skill Router
+## The solution: a hidden skill router
 
-Use `permission.skill` to deny all skills except the router, keeping them out of the prompt entirely. The router resolves them at query time.
+Deny all skills through `permission.skill` so none of them reach the prompt, allow only the router, and let the router resolve skills at query time.
 
-### 1. `opencode.jsonc` Permission Gate
+### 1. Permission gate in `opencode.jsonc`
 
 ```jsonc
 {
   "permission": {
     "skill": {
-      "*": "deny",            // block all skill auto-loading
+      "*": "deny",            // keep every skill out of the prompt
       "skill-router": "allow" // only the router stays visible
     }
   }
 }
 ```
 
-This prevents the ~9.9k token flood. Skills are hidden from the LLM — only the router knows where they live.
+With this in place, the LLM never sees the skill list — only the router knows where the skills live.
 
-> Note: the router's own SKILL.md is intentionally **excluded from its own index** (self-reference guard), so `--log-pick skill-router` is rejected.
+> Note: the router deliberately **excludes itself from its own index** (self-reference guard), so `--log-pick skill-router` is rejected.
 
-### 2. `AGENTS.md` Router Registration
+### 2. Routing rules in `AGENTS.md`
 
-Add this block to your project's `AGENTS.md` (or `CLAUDE.md`):
+Add a block like this to your project's `AGENTS.md` (or `CLAUDE.md`):
 
 ```markdown
 # skill-router
 
-凡新任务（非纯问答、非当前任务的延续）必先跑：
-`node path/to/skill-router/search.mjs "<用户原话>"`
+For every new task (not plain Q&A, not a continuation of the current task), run first:
+`node path/to/skill-router/search.mjs "<user's request>"`
 
-从 top-5 选定 → Read 该 SKILL.md 全文并遵循 → 回写：
-`node path/to/skill-router/search.mjs --log-pick <name> --query "<原话>"`
+Pick the best match from the top 5 → read that SKILL.md in full and follow it → log the pick:
+`node path/to/skill-router/search.mjs --log-pick <name> --query "<user's request>"`
 
-DEGRADED 全部 0 分 → 无适用 skill，正常干活，不强行套 skill。
+If DEGRADED returns all zero scores → no skill applies; proceed normally without forcing one.
 ```
 
-### 3. Register the router as a skill with known path
+### 3. Register the router itself as a skill
 
-Create a SKILL.md for the router itself (used by `skill` tool to inject its instructions):
+Create a SKILL.md for the router, so the `skill` tool can inject its instructions:
 
 ```markdown
 ---
 name: skill-router
-description: 技能路由器（定位技能的唯一入口）。开始任何可能存在专用技能的任务前，或用户提到某个技能名、/命令时，先加载本技能检索适用 skill。
+description: Skill router — the single entry point for locating skills. Load this before starting any task that might have a dedicated skill, or whenever the user mentions a skill name or /command.
 ---
 
 # skill-router
 
 Run: `node path/to/skill-router/search.mjs "<query>"`
-Read the skill's SKILL.md → follow it → log the pick.
+Read the selected skill's SKILL.md, follow it, then log the pick.
 ```
 
-Place this file (e.g., `~/.config/opencode/skills/skill-router/SKILL.md`) where OpenCode discovers skills. The router excludes itself from its own index automatically.
+Place the file where OpenCode discovers skills (e.g. `~/.config/opencode/skills/skill-router/SKILL.md`). The router excludes itself from its own index automatically.
 
-### 4. Config file
+### 4. Router config
 
-Create `router.config.json` in your project root:
+Create `router.config.json` next to the router:
 
 ```json
 {
@@ -76,15 +76,19 @@ Create `router.config.json` in your project root:
 }
 ```
 
-Then run: `node build_index.mjs` to build the initial index.
+Then build the initial index:
 
-## How It Works
+```bash
+node build_index.mjs
+```
+
+## Request flow
 
 ```
-User query → AGENTS.md triggers router → search.mjs:
-  L1: explicit trigger match (skill name or /command)
-  L2: keyword scoring (CJK bigram + English token)
-  L3: LLM fallback via out-of-band API call
+User query → AGENTS.md rule triggers the router → search.mjs:
+  L1: exact trigger match (skill name or /command)
+  L2: keyword scoring (CJK bigrams + English tokens)
+  L3: LLM fallback via one out-of-band API call
   DEGRADED: offline score-based fallback
-→ Top-5 skills → user picks one → SKILL.md loaded via Read
+→ top-5 skills → the agent picks one → its SKILL.md is loaded with a file read
 ```

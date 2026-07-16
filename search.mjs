@@ -156,8 +156,8 @@ async function callL3API(query, index, fetchImpl) {
       const body = {
         model, temperature: 0, response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: '你是技能路由器。根据用户请求从技能清单中选出最相关的至多5个，按相关度排序。只输出 JSON：{"candidates":["name1",...]}' },
-          { role: 'user', content: sl + '\n\n用户请求：' + query }
+          { role: 'system', content: 'You are a skill router. From the skill list, select at most 5 skills most relevant to the user request, ordered by relevance. Output JSON only: {"candidates":["name1",...]}' },
+          { role: 'user', content: sl + '\n\nUser request: ' + query }
         ]
       };
       const res = await fetchImpl(apiUrl, {

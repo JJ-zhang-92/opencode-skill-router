@@ -1,17 +1,19 @@
 ---
 name: pdf-tools
-description: 当用户需要对PDF文件进行操作时使用此技能。支持合并、拆分、旋转、OCR识别、文本提取、表格提取、添加水印、加密解密等。
+description: Use this skill when the user needs to work with PDF files. Supports merging, splitting, rotating, OCR into searchable PDFs, text and table extraction, watermarking, and encryption/decryption.
 metadata:
-  triggers: "pdf,PDF,合并PDF,拆分PDF,OCR,扫描件"
+  triggers: "pdf,PDF,merge pdf,split pdf,OCR,scanned document,合并PDF,拆分PDF,扫描件"
 ---
+
 # pdf-tools
 
-PDF 文件处理技能。使用 PyMuPDF / pdfplumber / ocrmypdf 等工具完成各种 PDF 操作。
+Process PDF files with PyMuPDF, pdfplumber, and ocrmypdf.
 
-## 支持的操作
-- 合并多个 PDF
-- 拆分 PDF（按页、按范围）
-- OCR 扫描件（中英文混合）
-- 提取文本和表格
-- 添加水印、页眉页脚
-- 加密/解密
+## Supported operations
+
+- Merge multiple PDFs into one
+- Split a PDF by page or page range
+- OCR scanned documents into searchable PDFs (mixed CJK + Latin text)
+- Extract text and tables
+- Add watermarks, headers, and footers
+- Encrypt / decrypt

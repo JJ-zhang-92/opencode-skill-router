@@ -1,5 +1,7 @@
 # opencode-skill-router
 
+**English** | [简体中文](README.zh-CN.md)
+
 A three-layer skill router for [OpenCode](https://opencode.ai) and any LLM agent that uses SKILL.md-based tool registrations.
 
 **Pain point**: With 77 skills injected into the system prompt every turn, we measured ~9.9k tokens/turn — roughly 150 tokens per skill. This router eliminates that cost by keeping skills hidden and resolving them on demand via a lightweight offline waterfall.
@@ -111,8 +113,8 @@ The key trick: deny all skills globally in `opencode.jsonc` and only allow the r
 {
   "permission": {
     "skill": {
-      "globally": "deny",
-      "allow": ["skill-router"]
+      "*": "deny",            // block all skill auto-loading
+      "skill-router": "allow" // only the router stays visible
     }
   }
 }
@@ -169,12 +171,6 @@ Clusters group related skills and print a disambiguation rule when multiple memb
 
 This lets the user (or agent) make an informed choice without reading all skill descriptions.
 
----
+## License
 
-# opencode-skill-router
-
-三层技能路由器，为 OpenCode / Claude Code 等 AI 编程助手提供按需技能发现。
-
-**痛点**：77 个技能全量注入 system prompt 每轮消耗约 9.9k tokens（≈¥0.015），本工具通过三层瀑布（精确匹配 → 关键词打分 → LLM 兜底）将全量技能隐藏，按需解析，实测离线 top-1 召回 85%、top-5 100%。
-
-授权：MIT | 作者：JJ-zhang-92 | [GitHub](https://github.com/JJ-zhang-92/opencode-skill-router)
+MIT © 2026 [JJ-zhang-92](https://github.com/JJ-zhang-92)

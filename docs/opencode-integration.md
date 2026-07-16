@@ -14,14 +14,16 @@ Use `permission.skill` to deny all skills except the router, keeping them out of
 {
   "permission": {
     "skill": {
-      "globally": "deny",   // block all skill auto-loading
-      "allow": ["skill-router"]  // only the router can be loaded
+      "*": "deny",            // block all skill auto-loading
+      "skill-router": "allow" // only the router stays visible
     }
   }
 }
 ```
 
 This prevents the ~9.9k token flood. Skills are hidden from the LLM — only the router knows where they live.
+
+> Note: the router's own SKILL.md is intentionally **excluded from its own index** (self-reference guard), so `--log-pick skill-router` is rejected.
 
 ### 2. `AGENTS.md` Router Registration
 
@@ -55,7 +57,7 @@ Run: `node path/to/skill-router/search.mjs "<query>"`
 Read the skill's SKILL.md → follow it → log the pick.
 ```
 
-Place this file (e.g., `~/.config/opencode/skills/skill-router/SKILL.md`) so it's discoverable by the router's own scan_dirs.
+Place this file (e.g., `~/.config/opencode/skills/skill-router/SKILL.md`) where OpenCode discovers skills. The router excludes itself from its own index automatically.
 
 ### 4. Config file
 
@@ -86,7 +88,3 @@ User query → AGENTS.md triggers router → search.mjs:
   DEGRADED: offline score-based fallback
 → Top-5 skills → user picks one → SKILL.md loaded via Read
 ```
-
-## Security Note
-
-`markitdown-mcp` has an arbitrary file read vulnerability. Do not run it as a persistent MCP server when handling sensitive data. Use the CLI version instead and pass content through the router's output.

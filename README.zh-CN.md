@@ -167,4 +167,4 @@ OpenCode 上游可能最终会支持懒加载。在那之前——以及之后�
 
 ## 授权
 
-MIT © 2026 [JJ-zhang-92](https://github.com/JJ-zhang-92)
+[MITNC-1.0 (MIT + NO CLAUDE)](LICENSE) © 2026 [JJ-zhang-92](https://github.com/JJ-zhang-92)

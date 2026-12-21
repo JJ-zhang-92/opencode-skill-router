@@ -2,7 +2,7 @@
   "name": "opencode-skill-router",
   "version": "1.0.0",
   "description": "Three-layer skill router for OpenCode and Claude Code — L1 exact trigger, L2 CJK+EN keyword scoring, L3 LLM fallback",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "build-index": "node build_index.mjs",

@@ -167,4 +167,4 @@ The user (or the agent) can then choose without reading every skill description.
 
 ## License
 
-MIT © 2026 [JJ-zhang-92](https://github.com/JJ-zhang-92)
+[MITNC-1.0 (MIT + NO CLAUDE)](LICENSE) © 2026 [JJ-zhang-92](https://github.com/JJ-zhang-92)
